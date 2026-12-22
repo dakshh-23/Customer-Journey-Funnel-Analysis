@@ -1,0 +1,36 @@
+-- Customer Journey & Funnel Analysis Dashboard
+-- Import Dataset/Customer_Journey_Data.csv into Power BI.
+-- Rename the imported table to Customer_Journey_Data.
+
+Total Visits =
+COUNTROWS('Customer_Journey_Data')
+
+Total Signups =
+SUM('Customer_Journey_Data'[Signed_Up])
+
+Total Purchases =
+SUM('Customer_Journey_Data'[Purchased])
+
+Signup Conversion Rate =
+DIVIDE([Total Signups], [Total Visits], 0)
+
+Purchase Conversion Rate =
+DIVIDE([Total Purchases], [Total Signups], 0)
+
+Overall Conversion Rate =
+DIVIDE([Total Purchases], [Total Visits], 0)
+
+Total Revenue =
+SUM('Customer_Journey_Data'[Revenue_INR])
+
+Average Order Value =
+DIVIDE([Total Revenue], [Total Purchases], 0)
+
+Revenue per Visit =
+DIVIDE([Total Revenue], [Total Visits], 0)
+
+Visit to Signup Drop-off =
+[Total Visits] - [Total Signups]
+
+Signup to Purchase Drop-off =
+[Total Signups] - [Total Purchases]
